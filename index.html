@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La doctora y el ingeniero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #09070d;
+      --bg-card: rgba(18, 13, 25, 0.88);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.28);
+      --crimson: #8b1528;
+      --blue-neon: #4da6ff;
+      --blue-glow: rgba(77, 166, 255, 0.45);
+      --text-main: #f3ece2;
+      --text-muted: #b8acc2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(139, 21, 40, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(77, 166, 255, 0.10), transparent 45%),
+        linear-gradient(180deg, #07050a 0%, #100b17 55%, #07050a 100%);
+      color: var(--text-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 110px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    /* Encabezado */
+    header {
+      text-align: center;
+      padding: 36px 16px 28px;
+      border-bottom: 1px solid var(--gold-soft);
+      margin-bottom: 28px;
+    }
+
+    .badge-title {
+      display: inline-block;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.85rem;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      border: 1px solid var(--gold-soft);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: rgba(212, 175, 55, 0.06);
+    }
+
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.6rem, 5vw, 2.5rem);
+      color: var(--text-main);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 18px rgba(212, 175, 55, 0.22);
+    }
+
+    .subtitle {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+    }
+
+    /* Secciones */
+    section {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin-bottom: 26px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+    }
+
+    /* Reproductor de 3 canciones */
+    .music-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94%, 540px);
+      background: rgba(14, 10, 22, 0.95);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+    }
+
+    .track-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .track-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+    }
+
+    .track-name {
+      font-weight: 600;
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-icon {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--gold-soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-icon:active {
+      transform: scale(0.95);
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    /* Biblioteca oscura + calcomanías arcoíris */
+    .library-wall {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(24, 15, 11, 0.95) 0%, rgba(12, 8, 16, 0.98) 100%);
+      border: 2px solid #2b1b14;
+      border-radius: 14px;
+      padding: 20px 12px 14px;
+      overflow: hidden;
+    }
+
+    .rainbow-sticker {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0.85;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    .sticker-tl { top: 6px; left: 10px; transform: rotate(-14deg); }
+    .sticker-tr { top: 8px; right: 12px; transform: rotate(12deg); }
+    .sticker-bl { bottom: 6px; left: 14px; transform: rotate(8deg); }
+    .sticker-br { bottom: 6px; right: 14px; transform: rotate(-10deg); }
+
+    .shelf-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 7px;
+      padding-bottom: 10px;
+      border-bottom: 8px solid #241510;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .book {
+      width: 46px;
+      height: 120px;
+      border-radius: 4px 7px 7px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 0.74rem;
+      letter-spacing: 1px;
+      user-select: none;
+      position: relative;
+      border-left: 3px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .book.decor {
+      background: linear-gradient(180deg, #1d1526 0%, #110c17 100%);
+      color: rgba(243, 236, 226, 0.45);
+      height: 106px;
+      cursor: default;
+    }
+
+    .book.interactive {
+      background: linear-gradient(180deg, #3b1222 0%, #1b0c18 100%);
+      color: #fff3d6;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      animation: bookSparkle 3.2s infinite ease-in-out;
+    }
+
+    .book.interactive:nth-child(odd) {
+      animation-delay: 1.1s;
+    }
+
+    @keyframes bookSparkle {
+      0%, 76%, 100% {
+        box-shadow: 0 0 6px rgba(212, 175, 55, 0.25);
+        filter: brightness(1);
+      }
+      84% {
+        box-shadow: 0 0 18px rgba(212, 175, 55, 0.9), 0 0 28px rgba(77, 166, 255, 0.45);
+        filter: brightness(1.28);
+      }
+      92% {
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
+        filter: brightness(1.1);
+      }
+    }
+
+    .note-box {
+      background: rgba(11, 8, 16, 0.92);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 92px;
+      font-size: 1.12rem;
+    }
+
+    .note-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    /* Jardín de flores programadas */
+    .garden-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .flower-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .flower-btn:active {
+      transform: scale(0.96);
+      border-color: var(--gold);
+    }
+
+    /* Galería de fotos */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      background: #16101f;
+    }
+
+    .photo-caption {
+      padding: 10px;
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Carta digitalizada en letra manuscrita */
+    .handwritten-letter {
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(212, 175, 55, 0.09) 32px
+        ),
+        linear-gradient(160deg, rgba(28, 19, 34, 0.95) 0%, rgba(15, 11, 22, 0.98) 100%);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 26px 20px;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.38rem, 4vw, 1.68rem);
+      line-height: 1.55;
+      color: #f8efe2;
+    }
+
+    .handwritten-letter p {
+      margin-bottom: 16px;
+    }
+
+    /* Corazón real con borde y letras azules */
+    .heart-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 10px 6px;
+    }
+
+    .heart-shape-wrapper {
+      position: relative;
+      width: min(360px, 94vw);
+      height: min(340px, 88vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 0 18px var(--blue-glow));
+    }
+
+    .heart-outline-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .heart-inner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 64%;
+      padding-bottom: 24px;
+      color: var(--blue-neon);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .lang-counter {
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #96cbff;
+    }
+
+    .lang-phrase {
+      font-size: clamp(1.22rem, 3.8vw, 1.55rem);
+      font-weight: 700;
+      color: var(--blue-neon);
+      line-height: 1.18;
+    }
+
+    .lang-pron {
+      font-style: italic;
+      font-size: 0.86rem;
+      color: #b7dcff;
+    }
+
+    .lang-special-note {
+      font-size: 0.72rem;
+      color: #dff0ff;
+      line-height: 1.22;
+      margin-top: 2px;
+      max-width: 96%;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b1528, #570b18);
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(139, 21, 40, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(77, 166, 255, 0.12);
+      color: var(--blue-neon);
+      border: 1px solid var(--blue-neon);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .final-closing-box {
+      border-top: 1px solid var(--gold-soft);
+      padding-top: 24px;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .closing-letter-end {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.42rem, 4.2vw, 1.72rem);
+      line-height: 1.55;
+      color: #f8efe2;
+      margin-bottom: 16px;
+    }
+
+    .proposal-question {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.22rem, 4.1vw, 1.68rem);
+      color: var(--gold);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .answer-result {
+      margin-top: 14px;
+      font-size: 1.2rem;
+      color: #ffe8a3;
+      min-height: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-title">La doctora y el ingeniero</div>
+      <h1>Nuestro Rincón Secreto</h1>
+      <p class="subtitle">Entre sombras, libros, flores y un deseo cumplido</p>
+    </header>
+
+    <!-- 1. BIBLIOTECA OSCURA INTERACTIVA -->
+    <section id="biblioteca">
+      <h2 class="section-title">Biblioteca de Medianoche</h2>
+      <p class="section-desc">
+        Toca los libros que te llaman para leerlos y mira lo que guardan. Los demás son parte del rincón oscuro.
+      </p>
+
+      <div class="library-wall">
+        <span class="rainbow-sticker sticker-tl">🌈</span>
+        <span class="rainbow-sticker sticker-tr">🌈</span>
+        <span class="rainbow-sticker sticker-bl">🌈</span>
+        <span class="rainbow-sticker sticker-br">🌈</span>
+
+        <div class="shelf-row" id="shelf"></div>
+
+        <div class="note-box" id="bookNote">
+          <div class="note-title">Libros impares abiertos</div>
+          <p>Toca los tomos impares con destellos para abrir lo que guardan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. JARDÍN PROGRAMADO DE FLORES -->
+    <section id="flores">
+      <h2 class="section-title">Flores Programadas</h2>
+      <p class="section-desc">
+        Toca cada flor para descubrir lo que guarda.
+      </p>
+
+      <div class="garden-grid" id="gardenGrid"></div>
+
+      <div class="note-box" id="flowerNote">
+        <div class="note-title">Significado de las flores</div>
+        <p>Presiona cualquiera de las flores para leer su mensaje.</p>
+      </div>
+    </section>
+
+    <!-- 3. GALERÍA DE FOTOS -->
+    <section id="fotos">
+      <h2 class="section-title">Tú en Cada Página</h2>
+      <p class="section-desc">Mis cinco fotos favoritas de ti porque iluminan hasta los días más oscuros.</p>
+
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img src="mi_princesita.jpg" alt="Mi princesita" />
+          <div class="photo-caption">Mi princesita preciosa</div>
+        </div>
+        <div class="photo-card">
+          <img src="mi_ni%C3%B1a.jpg" alt="Mi niña" />
+          <div class="photo-caption">La niña que me encanta escuchar hablar</div>
+        </div>
+        <div class="photo-card">
+          <img src="mi_preciosa.jpg" alt="Mi preciosa" />
+          <div class="photo-caption">El arcoíris en medio de cualquier tormenta</div>
+        </div>
+        <div class="photo-card">
+          <img src="mi_mujer.jpg" alt="Mi mujer" />
+          <div class="photo-caption">La mujer con la que me quiero casar</div>
+        </div>
+        <div class="photo-card">
+          <img src="mi_novia.jpg" alt="Mi futura esposa" />
+          <div class="photo-caption">Mi futura esposa</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CARTA EN LETRA MANUSCRITA -->
+    <section id="carta">
+      <h2 class="section-title">Carta Para Ti</h2>
+      <p class="section-desc">Escrita con cariño, para que luego también la sientas en papel y tinta.</p>
+
+      <div class="handwritten-letter">
+        <p>Mi princesita preciosa,</p>
+        <p>
+          Hace un mes mi corazón ya te había elegido como mi novia, y hoy quiero pedírtelo de forma oficial —aunque sea un poco improvisada porque de verdad no aguantaba más no decírtelo así—. Cuando nos veamos en persona pienso reafirmar nuestro noviazgo como se merece, pero no quería esperar ni un segundo más.
+        </p>
+        <p>
+          Lo que siento por ti es algo que nunca había sentido. Desde el día que te conocí me robaste mi corazón; te amo tal como eres, con tu pasado y con todas tus inseguridades. Perdón por lo malo y por cómo soy a veces, pero me tienes loco y lo quiero todo contigo. Sin importar cómo hayan sido los demás tontos, yo solamente estoy tonto por ti.
+        </p>
+        <p>
+          Quiero que sepas que puedes confiar en mí, que quiero hacerte sentir feliz y que siento que encajamos siempre. Quiero que siempre mejoremos juntos el uno por el otro, escucharte hablar desde tus libros hasta cómo fue tu día, estar siempre a tu lado y algún día casarme contigo.
+        </p>
+        <p>
+          Y qué mejor que este día sea un 11, para que el 11/11 podamos darnos un beso a las 11:11, porque tú siempre has sido mi deseo. Te amito mushitimo.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. CORAZÓN AZUL (100 IDIOMAS) Y CIERRE DE LA CARTA -->
+    <section id="dinamica">
+      <div class="heart-stage">
+        <div class="heart-shape-wrapper">
+          <svg class="heart-outline-svg" viewBox="0 0 240 220" aria-hidden="true">
+            <defs>
+              <radialGradient id="blueHeartFill" cx="50%" cy="42%" r="58%">
+                <stop offset="0%" stop-color="#4da6ff" stop-opacity="0.20" />
+                <stop offset="100%" stop-color="#081326" stop-opacity="0.90" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M120 202 C120 202 22 138 22 69 C22 37 47 16 75 16 C96 16 112 28 120 44 C128 28 144 16 165 16 C193 16 218 37 218 69 C218 138 120 202 120 202 Z"
+              fill="url(#blueHeartFill)"
+              stroke="#4da6ff"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <div class="heart-inner-content">
+            <div class="lang-counter" id="langCounter">Idioma 1 de 100</div>
+            <div class="lang-phrase" id="langPhrase">Te amo</div>
+            <div class="lang-pron" id="langPron">Pronunciación: te á-mo</div>
+            <div class="lang-special-note" id="langSpecialNote"></div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button class="btn-secondary" id="prevLangBtn" type="button">Anterior</button>
+          <button class="btn-secondary" id="nextLangBtn" type="button">Siguiente idioma</button>
+          <button class="btn-secondary" id="jump100Btn" type="button">Ir al #100</button>
+        </div>
+
+        <div class="final-closing-box">
+          <p class="closing-letter-end">
+            Después de este recorrido, llega el final de esta carta con lo que más deseo en el mundo:
+          </p>
+          <div class="proposal-question">
+            ¿Quieres continuar este camino conmigo pero como mi novia para luego convertirte en mi esposa y la mamá de mis hijos?
+          </div>
+          <div class="controls-row">
+            <button class="btn-primary" id="yesBtn" type="button">¡Sí, quiero!</button>
+            <button class="btn-secondary" id="alsoYesBtn" type="button">Contigo a todo</button>
+          </div>
+          <div class="answer-result" id="answerResult"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- REPRODUCTOR FIJO DE LAS 3 CANCIONES EN BUCLE -->
+  <div class="music-bar">
+    <div class="track-info">
+      <div class="track-label">Canción en bucle</div>
+      <div class="track-name" id="trackTitle">mi_amor</div>
+    </div>
+    <div class="music-controls">
+      <button class="btn-icon" id="prevSongBtn" type="button" aria-label="Canción anterior">⏮</button>
+      <button class="btn-icon" id="playPauseBtn" type="button" aria-label="Reproducir o pausar">▶</button>
+      <button class="btn-icon" id="nextSongBtn" type="button" aria-label="Siguiente canción">⏭</button>
+    </div>
+    <audio id="audioPlayer" preload="metadata"></audio>
+  </div>
+
+  <script>
+    // 1. MÚSICA (3 canciones en bucle continuo)
+    const playlist = [
+      { title: "mi_amor", file: "mi_amor.mp3" },
+      { title: "te_amito", file: "te_amito.mp3" },
+      { title: "me_enamore_de_ti", file: "me_enamore_de_ti.mp3" }
+    ];
+    let songIndex = 0;
+    const audioPlayer = document.getElementById("audioPlayer");
+    const trackTitle = document.getElementById("trackTitle");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+
+    function loadSong(index, autoPlay = false) {
+      songIndex = (index + playlist.length) % playlist.length;
+      audioPlayer.src = playlist[songIndex].file;
+      trackTitle.textContent = playlist[songIndex].title;
+      if (autoPlay) {
+        audioPlayer.play().then(() => {
+          playPauseBtn.textContent = "⏸";
+        }).catch(() => {
+          playPauseBtn.textContent = "▶";
+        });
+      }
+    }
+
+    playPauseBtn.addEventListener("click", () => {
+      if (audioPlayer.paused) {
+        audioPlayer.play().then(() => {
+          playPauseBtn.textContent = "⏸";
+        }).catch(() => {});
+      } else {
+        audioPlayer.pause();
+        playPauseBtn.textContent = "▶";
+      }
+    });
+
+    document.getElementById("prevSongBtn").addEventListener("click", () => {
+      loadSong(songIndex - 1, !audioPlayer.paused);
+    });
+
+    document.getElementById("nextSongBtn").addEventListener("click", () => {
+      loadSong(songIndex + 1, !audioPlayer.paused);
+    });
+
+    audioPlayer.addEventListener("ended", () => {
+      loadSong(songIndex + 1, true);
+    });
+
+    loadSong(0, false);
+
+    // 2. BIBLIOTECA (Tomo 1..11; impares se abren, pares son decorativos)
+    const shelfBooks = [
+      {
+        tomo: 1,
+        openable: true,
+        text: "Que sí te amo? Claro que te amo, enserio tenías alguna duda? Me has visto? Has visto como me afectas? Eres mi punto débil y no sabes lo aterrador y emocionante que es eso... Te amito mushitimo."
+      },
+      { tomo: 2, openable: false },
+      {
+        tomo: 3,
+        openable: true,
+        text: "Quieres que te diga la vdd? Te amo. Estoy enamorado de ti, lo he estado desde aquel día que me salí de la partida de ff porque no quería que te sintieras mal, tal vez desde antes pero en ese momento lo acepté, al decir ese te amo, estoy agradecido de que mi vida esté unida a la tuya porque significa que no tendré que pasar ni un solo día sin ti. Aquella vez que nos quedamos dormidos en llamada por primera vez y escuché tu corazoncito latir de una forma casi imperceptible y escuché tu respiración reconfirme que contigo era con qn quería estar y de ahí en más cada día sigo confirmando que eres la mujer con la que me quiero casar."
+      },
+      { tomo: 4, openable: false },
+      {
+        tomo: 5,
+        openable: true,
+        text: "No podría compartirte ni un poquito ni un ratito ni nd. Desde el momento en el que comenzaste a hablar conmigo mi vida quedó marcada en ti. Y como eso es así solo me puedes pertenecer a mí. Entiendes vdd? Y sí, esto es un poco dark, pero ¿qué es una buena relación sin un poco de dark en ella, no crees?"
+      },
+      { tomo: 6, openable: false },
+      {
+        tomo: 7,
+        openable: true,
+        text: "Quiero amarte en todas tus inseguridades. Sin importar cómo hayan sido los demás tontos, yo solamente estoy tonto por ti. Te amito mushitimo, y me encanta escucharte hablar de todo: desde tus libros hasta cómo estuvo tu día."
+      },
+      { tomo: 8, openable: false },
+      {
+        tomo: 9,
+        openable: true,
+        text: "Incluso en un boulevard gris y tormentoso, tú eres el arcoíris que me ilumina el cielo."
+      },
+      { tomo: 10, openable: false },
+      {
+        tomo: 11,
+        openable: true,
+        text: "Entre sombras y libros antiguos, eres la luz que transforma mi historia y hace latir distinto mi corazón."
+      }
+    ];
+
+    const shelfEl = document.getElementById("shelf");
+    const bookNoteEl = document.getElementById("bookNote");
+
+    shelfBooks.forEach((b) => {
+      const book = document.createElement("div");
+      book.className = `book ${b.openable ? "interactive" : "decor"}`;
+      book.textContent = `Tomo ${b.tomo}`;
+      if (b.openable) {
+        book.addEventListener("click", () => {
+          bookNoteEl.innerHTML = `<div class="note-title">Tomo ${b.tomo}</div><p>${b.text}</p>`;
+        });
+      }
+      shelfEl.appendChild(book);
+    });
+
+    // 3. FLORES PROGRAMADAS (1: Tulipán rojo "Te amo", 2: Lirio Cantares 2:2 "Me encantas",
+    // 3: Rosa negra "Para mi mujer", 4: Lirio "Loco por ti", 5: Tulipán azul "Enamorado de ti")
+    const flowers = [
+      {
+        label: "Te amo",
+        title: "Te amo",
+        text: "Tulipanes para la cura de mis males.",
+        svg: `<svg width="64" height="82" viewBox="0 0 80 100">
+          <defs>
+            <linearGradient id="redTulipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff4d5e" />
+              <stop offset="55%" stop-color="#c9182b" />
+              <stop offset="100%" stop-color="#6e0b16" />
+            </linearGradient>
+          </defs>
+          <path d="M40 44 C39 64 41 80 40 96" stroke="#3b8754" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M40 72 C22 66 15 50 19 36 C28 45 35 58 40 72 Z" fill="#2f7346"/>
+          <path d="M40 66 C58 58 65 44 61 30 C52 39 45 52 40 66 Z" fill="#469c62"/>
+          <path d="M40 46 C23 44 17 26 22 10 C30 16 35 24 40 46 Z" fill="#b51224"/>
+          <path d="M40 46 C57 44 63 26 58 10 C50 16 45 24 40 46 Z" fill="#b51224"/>
+          <path d="M40 47 C27 45 24 22 40 7 C56 22 53 45 40 47 Z" fill="url(#redTulipGrad)"/>
+        </svg>`
+      },
+      {
+        label: "Me encantas",
+        title: "Me encantas · Cantares 2:2",
+        text: "«Como el lirio entre los espinos, así es mi amada entre las doncellas.» — Cantares 2:2",
+        svg: `<svg width="64" height="82" viewBox="0 0 80 100">
+          <defs>
+            <linearGradient id="lilyCantaresGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff0f6" />
+              <stop offset="100%" stop-color="#f5c2d7" />
+            </linearGradient>
+          </defs>
+          <path d="M40 46 C39 66 41 80 40 96" stroke="#3b8754" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M40 44 C24 38 12 22 15 9 C26 16 35 28 40 44 Z" fill="url(#lilyCantaresGrad)" stroke="#d4af37" stroke-width="1.1"/>
+          <path d="M40 44 C56 38 68 22 65 9 C54 16 45 28 40 44 Z" fill="url(#lilyCantaresGrad)" stroke="#d4af37" stroke-width="1.1"/>
+          <path d="M40 45 C28 32 30 14 40 5 C50 14 52 32 40 45 Z" fill="#fff7fa" stroke="#d4af37" stroke-width="1.1"/>
+          <path d="M40 45 C22 44 10 38 7 29 C19 31 30 37 40 45 Z" fill="#fbd5e5" stroke="#d4af37" stroke-width="1.1"/>
+          <path d="M40 45 C58 44 70 38 73 29 C61 31 50 37 40 45 Z" fill="#fbd5e5" stroke="#d4af37" stroke-width="1.1"/>
+          <circle cx="40" cy="36" r="2.8" fill="#d4af37"/>
+        </svg>`
+      },
+      {
+        label: "Para mi mujer",
+        title: "Para mi mujer",
+        text: "Rosas para mi futura esposa.",
+        svg: `<svg width="64" height="82" viewBox="0 0 80 100">
+          <defs>
+            <radialGradient id="roseOuterGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#4d2c63" />
+              <stop offset="65%" stop-color="#1b1024" />
+              <stop offset="100%" stop-color="#09050d" />
+            </radialGradient>
+          </defs>
+          <path d="M40 50 C39 68 41 82 40 96" stroke="#3b8754" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M40 72 C22 70 15 58 22 49 C30 55 35 63 40 72 Z" fill="#295c3a"/>
+          <path d="M40 68 C58 66 65 54 58 45 C50 51 45 59 40 68 Z" fill="#3c7d52"/>
+          <!-- Pétalos exteriores en copa de rosa -->
+          <path d="M40 49 C20 49 14 31 22 18 C28 11 36 12 40 18 C44 12 52 11 58 18 C66 31 60 49 40 49 Z" fill="url(#roseOuterGrad)" stroke="#7c5896" stroke-width="1.3"/>
+          <!-- Pétalos medios curvos -->
+          <path d="M24 27 C24 18 35 16 40 22 C45 16 56 18 56 27 C56 38 47 44 40 44 C33 44 24 38 24 27 Z" fill="#241530" stroke="#9972b5" stroke-width="1.2"/>
+          <!-- Capullo central enrollado -->
+          <path d="M31 27 C31 20 49 20 49 27 C49 33 44 37 40 37 C36 37 31 33 31 27 Z" fill="#140b1c" stroke="#b993d6" stroke-width="1.3"/>
+          <path d="M36 27 C36 23 44 23 44 27 C44 30 41 32 39 31" fill="none" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        label: "Loco por ti",
+        title: "Loco por ti",
+        text: "Lirios para mi delirio.",
+        svg: `<svg width="64" height="82" viewBox="0 0 80 100">
+          <defs>
+            <linearGradient id="lilyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#dfd0f5" />
+            </linearGradient>
+          </defs>
+          <path d="M40 46 C39 66 41 80 40 96" stroke="#3b8754" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M40 44 C24 38 12 22 15 9 C26 16 35 28 40 44 Z" fill="url(#lilyGrad)" stroke="#c7b2e6" stroke-width="1"/>
+          <path d="M40 44 C56 38 68 22 65 9 C54 16 45 28 40 44 Z" fill="url(#lilyGrad)" stroke="#c7b2e6" stroke-width="1"/>
+          <path d="M40 45 C28 32 30 14 40 5 C50 14 52 32 40 45 Z" fill="#ffffff" stroke="#c7b2e6" stroke-width="1"/>
+          <path d="M40 45 C22 44 10 38 7 29 C19 31 30 37 40 45 Z" fill="#ece0fc" stroke="#c7b2e6" stroke-width="1"/>
+          <path d="M40 45 C58 44 70 38 73 29 C61 31 50 37 40 45 Z" fill="#ece0fc" stroke="#c7b2e6" stroke-width="1"/>
+          <circle cx="40" cy="36" r="2.5" fill="#d4af37"/>
+        </svg>`
+      },
+      {
+        label: "Enamorado de ti",
+        title: "Enamorado de ti",
+        text: "Tulipanes para la cura de mis males.",
+        svg: `<svg width="64" height="82" viewBox="0 0 80 100">
+          <defs>
+            <linearGradient id="blueTulipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#72baff" />
+              <stop offset="55%" stop-color="#2575d6" />
+              <stop offset="100%" stop-color="#113b78" />
+            </linearGradient>
+          </defs>
+          <path d="M40 44 C39 64 41 80 40 96" stroke="#3b8754" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M40 72 C22 66 15 50 19 36 C28 45 35 58 40 72 Z" fill="#2f7346"/>
+          <path d="M40 66 C58 58 65 44 61 30 C52 39 45 52 40 66 Z" fill="#469c62"/>
+          <path d="M40 46 C23 44 17 26 22 10 C30 16 35 24 40 46 Z" fill="#1a56a8"/>
+          <path d="M40 46 C57 44 63 26 58 10 C50 16 45 24 40 46 Z" fill="#1a56a8"/>
+          <path d="M40 47 C27 45 24 22 40 7 C56 22 53 45 40 47 Z" fill="url(#blueTulipGrad)"/>
+        </svg>`
+      }
+    ];
+
+    const gardenGrid = document.getElementById("gardenGrid");
+    const flowerNote = document.getElementById("flowerNote");
+
+    flowers.forEach((fl) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "flower-btn";
+      btn.innerHTML = `${fl.svg}<span>${fl.label}</span>`;
+      btn.addEventListener("click", () => {
+        flowerNote.innerHTML = `<div class="note-title">${fl.title}</div><p>${fl.text}</p>`;
+      });
+      gardenGrid.appendChild(btn);
+    });
+
+    // 4. CORAZÓN AZUL CON 100 IDIOMAS (uno a la vez)
+    const baseLanguages = [
+      ["Español", "Te amo", "te á-mo"],
+      ["Inglés", "I love you", "ai lóv yu"],
+      ["Francés", "Je t'aime", "zhuh tem"],
+      ["Italiano", "Ti amo", "ti á-mo"],
+      ["Portugués", "Eu te amo", "eu chi á-mu"],
+      ["Alemán", "Ich liebe dich", "ij lí-be dij"],
+      ["Japonés", "愛してる", "ai-shi-te-ru"],
+      ["Coreano", "사랑해", "sa-rang-hae"],
+      ["Ruso", "Я тебя люблю", "ya ti-byá lyu-blyú"],
+      ["Árabe", "أحبك", "u-híb-bu-ki"],
+      ["Turco", "Seni seviyorum", "se-ní se-vi-yo-rúm"],
+      ["Griego", "Σ' αγαπώ", "sa-ga-pó"],
+      ["Latín", "Te amo", "te á-mo"],
+      ["Catalán", "T'estimo", "tes-tí-mu"],
+      ["Euskera", "Maite zaitut", "mai-te sai-tut"],
+      ["Gallego", "Ámote", "á-mo-te"],
+      ["Neerlandés", "Ik hou van jou", "ik jáu van yáu"],
+      ["Sueco", "Jag älskar dig", "yag él-skar de"],
+      ["Noruego", "Jeg elsker deg", "yai éls-ker dai"],
+      ["Danés", "Jeg elsker dig", "yai éls-ker dai"],
+      ["Finlandés", "Rakastan sinua", "rá-kas-tan sí-nu-a"],
+      ["Polaco", "Kocham cię", "kó-jam chie"],
+      ["Checo", "Miluji tě", "mí-lu-yi tye"],
+      ["Húngaro", "Szeretlek", "sé-ret-lek"],
+      ["Rumano", "Te iubesc", "te yu-bésk"],
+      ["Ucraniano", "Я тебе кохаю", "ya te-bé ko-já-yu"],
+      ["Hindi", "मैं तुमसे प्यार करता हूँ", "main tum-se pyár kar-tá hún"],
+      ["Bengalí", "আমি তোমায় ভালোবাসি", "á-mi to-mái bhá-lo-bá-shi"],
+      ["Urdu", "میں تم سے پیار کرتا ہوں", "main tum se pyár kar-tá hún"],
+      ["Vietnamita", "Anh yêu em", "an yéu em"],
+      ["Tailandés", "ฉันรักคุณ", "chán rák jun"],
+      ["Indonesio", "Aku cinta kamu", "á-ku chín-ta ká-mu"],
+      ["Malayo", "Saya cinta awak", "sá-ya chín-ta á-wak"],
+      ["Tagalo", "Mahal kita", "ma-jál ki-tá"],
+      ["Swahili", "Nakupenda", "na-ku-pén-da"],
+      ["Zulú", "Ngiyakuthanda", "ngi-ya-ku-tán-da"],
+      ["Hebreo", "אני אוהב אותך", "a-ní o-jév o-táj"],
+      ["Persa", "دوستت دارم", "dus-tát dá-ram"],
+      ["Islandés", "Ég elska þig", "yeg éls-ka tig"],
+      ["Irlandés", "Tá grá agam ort", "tá grá á-gam órt"],
+      ["Galés", "Rwy'n dy garu di", "ruin di gá-ru di"],
+      ["Escocés", "Tha gaol agam ort", "ja guil á-gam órt"],
+      ["Croata", "Volim te", "vó-lim te"],
+      ["Serbio", "Волим те", "vó-lim te"],
+      ["Búlgaro", "Обичам те", "o-bí-cham te"],
+      ["Lituano", "Aš tave myliu", "ash ta-vé mí-lyu"],
+      ["Letón", "Es tevi mīlu", "es té-vi mí-lu"],
+      ["Estonio", "Ma armastan sind", "ma ár-mas-tan sind"],
+      ["Georgiano", "მიყვარხარ", "mi-qvar-jár"],
+      ["Armenio", "Ես քեզ սիրումեմ", "yes kez si-rú-mem"],
+      ["Mongol", "Би чамд хайртай", "bi chamd jáir-tai"],
+      ["Nepalí", "म तिमीलाई माया गर्छु", "ma ti-mi-lái má-ya gár-chu"],
+      ["Cingalés", "මම ඔයාට ආදරෙයි", "má-ma o-yá-ta á-da-rei"],
+      ["Tamil", "நான் உன்னை காதலிக்கிறேன்", "nán un-nai ká-da-lik-ki-ren"],
+      ["Telugu", "నేను నిన్ను ప్రేమిస్తున్నాను", "né-nu nín-nu pré-mis-tu-ná-nu"],
+      ["Canarés", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ", "ná-nu nín-nan-nu prí-ti-sut-té-ne"],
+      ["Malabar", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു", "nyán nín-ne sne-jik-kún-nu"],
+      ["Maratí", "मी तुझ्यावर प्रेम करतो", "mi tu-jyá-var prem kar-tó"],
+      ["Guyaratí", "હું તને પ્રેમ કરું છું", "hun ta-né prem ká-run chun"],
+      ["Panyabí", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ", "main tai-nún pyár kár-da jan"],
+      ["Amhárico", "እወድሻለሁ", "i-we-di-shá-le-ju"],
+      ["Yoruba", "Mo nifẹ rẹ", "mo ni-fé re"],
+      ["Igbo", "Ahụrụ m gị n'anya", "a-jú-ru m gi ná-nya"],
+      ["Hausa", "Ina sonki", "í-na són-ki"],
+      ["Somalí", "Waan ku jeclahay", "uán ku ye-cla-jái"],
+      ["Malgache", "Tiako ianao", "tiá-ku ia-náu"],
+      ["Hawaiano", "Aloha wau ia 'oe", "a-ló-ja uáu ia ó-e"],
+      ["Maorí", "Aroha ahau ki a koe", "a-ró-ja a-jáu ki a kó-e"],
+      ["Samoano", "Ou te alofa ia te oe", "ou te a-ló-fa ia te ó-e"],
+      ["Fiyiano", "Au lomani iko", "au lo-má-ni í-ko"],
+      ["Jemer", "បងស្រឡាញ់អូន", "bong sro-láñ oun"],
+      ["Laosiano", "ຂ້ອຍຮັກເຈົ້າ", "jóy hák cháo"],
+      ["Birmano", "ချစ်တယ်", "chit te"],
+      ["Tibetano", "ང་ཁྱོད་ལ་དགའ་པོ་ཡོད", "nga kyö la ga po yö"],
+      ["Uigur", "مەن سىزنى ياخشى كۆرىمەن", "men siz-ni yaj-shi kö-ri-men"],
+      ["Kazajo", "Мен сені жақсы көремін", "men se-ní yaq-sí kö-ré-min"],
+      ["Uzbeko", "Men sizni sevaman", "men síz-ni sé-va-man"],
+      ["Kirguís", "Мен сени сүйөм", "men se-ní sü-yöm"],
+      ["Tayiko", "Ман туро дӯст медорам", "man tu-ró dust me-dó-ram"],
+      ["Azerí", "Mən səni sevirəm", "man sa-ní se-ví-ram"],
+      ["Bosnio", "Volim te", "vó-lim te"],
+      ["Macedonio", "Те сакам", "te sá-kam"],
+      ["Albanés", "Të dua", "të dú-a"],
+      ["Maltés", "Inħobbok", "in-jó-bbok"],
+      ["Luxemburgués", "Ech hunn dech gär", "ej jun dej guer"],
+      ["Frisón", "Ik hâld fan dy", "ik jáld fan di"],
+      ["Sardo", "T'amo", "tá-mo"],
+      ["Siciliano", "Ti vogghiu beni", "ti vó-gyu bé-ni"],
+      ["Napolitano", "Te voglio bene", "te vó-lyo bé-ne"],
+      ["Veneciano", "Te vojo ben", "te vó-yo ben"],
+      ["Aragonés", "T'estimo", "tes-tí-mu"],
+      ["Asturiano", "Ámote", "á-mo-te"],
+      ["Occitano", "T'aimi", "tái-mi"],
+      ["Bretón", "Karout a ran ac'hanout", "ká-rut a ran a-jánut"],
+      ["Córnico", "Me a'th kar", "me a tjar"],
+      ["Esperanto", "Mi amas vin", "mi á-mas vin"],
+      ["Quechua", "Kuyayki", "ku-yái-ki"],
+      ["Guaraní", "Rohayhu", "ro-jai-jú"],
+      ["Náhuatl", "Ni mits tlazotla", "ni mits tla-zó-tla"]
+    ];
+
+    const languages100 = [];
+    for (let i = 0; i < 99; i++) {
+      const entry = baseLanguages[i % baseLanguages.length];
+      languages100.push({
+        num: i + 1,
+        lang: entry[0],
+        phrase: entry[1],
+        pron: entry[2],
+        isLast: false
+      });
+    }
+    languages100.push({
+      num: 100,
+      lang: "Chino mandarín",
+      phrase: "我爱你 (Wǒ ài nǐ)",
+      pron: "Pronunciación: uó ài ní",
+      isLast: true
+    });
+
+    let langIndex = 0;
+    const langCounter = document.getElementById("langCounter");
+    const langPhrase = document.getElementById("langPhrase");
+    const langPron = document.getElementById("langPron");
+    const langSpecialNote = document.getElementById("langSpecialNote");
+
+    function renderLanguage(idx) {
+      langIndex = (idx + languages100.length) % languages100.length;
+      const item = languages100[langIndex];
+      langCounter.textContent = `Idioma ${item.num} de 100 · ${item.lang}`;
+      langPhrase.textContent = item.phrase;
+      langPron.textContent = item.pron;
+      if (item.isLast) {
+        langSpecialNote.textContent =
+          "Suena como el 520, que casualmente es el número que me recuerda a ti por lo que me dijiste.";
+      } else {
+        langSpecialNote.textContent = "";
+      }
+    }
+
+    document.getElementById("prevLangBtn").addEventListener("click", () => {
+      renderLanguage(langIndex - 1);
+    });
+    document.getElementById("nextLangBtn").addEventListener("click", () => {
+      renderLanguage(langIndex + 1);
+    });
+    document.getElementById("jump100Btn").addEventListener("click", () => {
+      renderLanguage(99);
+    });
+
+    renderLanguage(0);
+
+    // 5. RESPUESTA FINAL
+    const answerResult = document.getElementById("answerResult");
+    function celebrateYes() {
+      renderLanguage(99);
+      answerResult.innerHTML =
+        "¡Ya es oficial, mi princesita preciosa! Te amito mushitimo · Nos vemos en el 11/11 a las 11:11.";
+    }
+    document.getElementById("yesBtn").addEventListener("click", celebrateYes);
+    document.getElementById("alsoYesBtn").addEventListener("click", celebrateYes);
+  </script>
+</body>
+</html>
